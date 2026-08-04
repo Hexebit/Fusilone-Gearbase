@@ -30,7 +30,7 @@ Unlike complex cloud-based systems, it **requires no installation** (Single-File
 *  **Portable:** No SQL Server installation is required. The database (in `.db` format) is stored in the `My Documents\Fusilone` folder and can be easily backed up.
 *  **Multilanguage:** It has the infrastructure for Turkish and English (localization) support.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 * **Language & Framework:** C#, .NET 10.0 (LTS)
 * **UI:** WPF (Windows Presentation Foundation)
@@ -51,7 +51,7 @@ The application does not require .NET or SQL to be installed.
 
 This project is developed by Hexebit.
 
-🌐 **Website:** [www.fusilone.com](https://www.fusilone.com)
+ **Website:** [www.fusilone.com](https://www.fusilone.com)
 
 The project's core architecture, XAML designs, and database schema were built from scratch with the "AI Pair-Programming" method using **Gemini 3 Pro**, **GitHub Copilot**, and — for the v1.0.0 redesign — **Claude Code**.
 
