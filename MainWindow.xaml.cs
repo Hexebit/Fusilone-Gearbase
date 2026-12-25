@@ -762,7 +762,7 @@ public partial class MainWindow : Window
         if (!int.TryParse(PeriodTextBox.Text, out int period)) period = 6; 
         DateTime nextMaint = lastMaint.AddMonths(period);
 
-        if (!decimal.TryParse(CostTextBox.Text, out decimal cost)) cost = 0;
+        Money.TryParse(CostTextBox.Text, out decimal cost); // checked before the form is read
 
         // New Fields
         string status = (StatusComboBox.SelectedItem as ComboBoxItem)?.Tag?.ToString()
@@ -897,6 +897,8 @@ public partial class MainWindow : Window
 
     private void SaveButton_Click(object sender, RoutedEventArgs e)
     {
+        if (!Money.ReadOrWarn(CostTextBox.Text, out _)) return;
+
         var device = CreateDeviceFromForm();
         if (device == null)
         {
@@ -945,6 +947,8 @@ public partial class MainWindow : Window
 
     private void CreateLabelButton_Click(object sender, RoutedEventArgs e)
     {
+        if (!Money.ReadOrWarn(CostTextBox.Text, out _)) return;
+
         var device = CreateDeviceFromForm();
         if (device == null)
         {

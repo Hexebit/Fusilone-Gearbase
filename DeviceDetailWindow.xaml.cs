@@ -399,7 +399,7 @@ public partial class DeviceDetailWindow : Window, INotifyPropertyChanged
             return;
         }
 
-        if (!decimal.TryParse(NewRecordCost.Text, out decimal cost)) cost = 0;
+        if (!Money.ReadOrWarn(NewRecordCost.Text, out decimal cost)) return;
 
         var record = new MaintenanceRecord
         {
@@ -522,7 +522,7 @@ public partial class DeviceDetailWindow : Window, INotifyPropertyChanged
         }
 
         if (!int.TryParse(PartMovementQtyTextBox.Text, out int qty)) qty = 1;
-        if (!decimal.TryParse(PartMovementCostTextBox.Text, out decimal cost)) cost = 0;
+        if (!Money.ReadOrWarn(PartMovementCostTextBox.Text, out decimal cost)) return;
 
         string actionCode = "";
         string actionDisplay = "";

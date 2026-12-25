@@ -81,6 +81,7 @@
   <sys:String x:Key="Type_PR">PR (Printer)</sys:String>
   <sys:String x:Key="Type_RT">RT (Router)</sys:String>
   <sys:String x:Key="Type_PJ">PJ (Projector)</sys:String>
+  <sys:String x:Key="Money_Invalid">The amount could not be read. You can write it like 2850 or 2.850,50.</sys:String>
   <sys:String x:Key="AddForm_Category">Category</sys:String>
   <sys:String x:Key="AddForm_Brand">Brand</sys:String>
   <sys:String x:Key="AddForm_Model">Model</sys:String>

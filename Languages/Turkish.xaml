@@ -81,6 +81,7 @@
   <sys:String x:Key="Type_PR">PR (Yazıcı)</sys:String>
   <sys:String x:Key="Type_RT">RT (Router)</sys:String>
   <sys:String x:Key="Type_PJ">PJ (Projeksiyon)</sys:String>
+  <sys:String x:Key="Money_Invalid">Tutar okunamadı. 2850 ya da 2.850,50 gibi yazabilirsiniz.</sys:String>
   <sys:String x:Key="AddForm_Category">Kategori</sys:String>
   <sys:String x:Key="AddForm_Brand">Marka</sys:String>
   <sys:String x:Key="AddForm_Model">Model</sys:String>
