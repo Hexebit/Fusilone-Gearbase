@@ -101,7 +101,7 @@ public partial class DeviceDetailWindow : Window, INotifyPropertyChanged
         StatusChip.Content = SpecLocalization.GetStatusDisplayLabel(_device.Status);
         
         // Tarih bilgileri
-        CreatedDateText.Text = $"Sisteme eklenme: {_device.CreatedDate.ToString("dd.MM.yyyy HH:mm")}";
+        CreatedDateText.Text = $"{SpecLocalization.Text("Detail_CreatedDate", "Sisteme eklenme")}: {_device.CreatedDate:dd.MM.yyyy HH:mm}";
         ManufactureDateText.Text = _device.ManufactureDate.ToString("dd.MM.yyyy");
         PurchaseDateText.Text = _device.PurchaseDate.ToString("dd.MM.yyyy");
         UpdateWarrantyStatus();
@@ -360,9 +360,9 @@ public partial class DeviceDetailWindow : Window, INotifyPropertyChanged
             decimal totalMaintCost = records.Sum(r => r.Cost);
             decimal totalCost = purchasePrice + totalMaintCost;
 
-            if (PurchasePriceText != null) PurchasePriceText.Text = purchasePrice.ToString("C");
-            if (TotalMaintCostText != null) TotalMaintCostText.Text = totalMaintCost.ToString("C");
-            if (TotalCostText != null) TotalCostText.Text = totalCost.ToString("C");
+            if (PurchasePriceText != null) PurchasePriceText.Text = Money.Format(purchasePrice);
+            if (TotalMaintCostText != null) TotalMaintCostText.Text = Money.Format(totalMaintCost);
+            if (TotalCostText != null) TotalCostText.Text = Money.Format(totalCost);
         }
         catch (Exception ex)
         {
@@ -630,7 +630,7 @@ public partial class DeviceDetailWindow : Window, INotifyPropertyChanged
                                       .FirstOrDefault();
             string note = !string.IsNullOrWhiteSpace(lastRecord?.Notes) ? lastRecord.Notes
                         : !string.IsNullOrWhiteSpace(lastRecord?.Description) ? lastRecord.Description
-                        : "Henüz bakım yapılmadı";
+                        : SpecLocalization.Text("Label_NoMaintenance", "Henüz bakım yapılmadı");
 
             string path = LabelManager.GenerateLabel(_device, note);
             

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Sürüm-v1.0.0-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Sürüm-v1.1.0-blue?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet" alt=".NET 10">
   <img src="https://img.shields.io/badge/Platform-Windows_WPF-lightgrey?style=flat-square&logo=windows" alt="WPF">
   <img src="https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite" alt="SQLite">
@@ -20,7 +20,7 @@
 
 Unlike complex cloud-based systems, it **requires no installation** (Single-File EXE). It securely stores the entire database on the user's own computer. It is designed for small/medium-sized technical services, school laboratories, and those who want to professionally manage their personal equipment inventory.
 
-> **What's new in v1.0.0:** The application was renamed from "Fusilone" to "Fusilone Gearbase", the entire design language was overhauled (new logo, custom title bars, and a token-based theme system with polished light & dark modes), and an extensive under-the-hood code cleanup resolved performance and security issues.
+> **What's new in v1.1.0:** The app has its new logo, the customer's name can be hidden on printed labels, labels follow the chosen language, and amounts, part states and device types are shown correctly in Turkish and English.
 
 ## Key Features:
 

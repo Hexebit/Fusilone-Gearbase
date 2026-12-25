@@ -19,6 +19,19 @@ public class LabelManager
     private const int Width = (int)(BaseWidth * ScaleFactor);   // 1050
     private const int Height = (int)(BaseHeight * ScaleFactor); // 600
 
+    // A marker file, so the privacy choice is still in effect after a restart.
+    private static string HideOwnerFlagPath => Path.Combine(PathHelper.GetAppDataPath(), "label-hide-owner");
+
+    public static bool HideOwnerName
+    {
+        get => File.Exists(HideOwnerFlagPath);
+        set
+        {
+            if (value) File.WriteAllText(HideOwnerFlagPath, "");
+            else File.Delete(HideOwnerFlagPath);
+        }
+    }
+
     public static string GenerateLabel(Device device, string maintenanceNote = "")
     {
         string fileName = $"Etiket_{device.Id}.png";
@@ -82,15 +95,16 @@ public class LabelManager
 
         string lastMaint = device.LastMaintenanceDate.ToString("dd.MM.yyyy");
         string nextMaint = device.NextMaintenanceDate.ToString("dd.MM.yyyy");
-        var textDates1 = CreateText($"Son Bakım: {lastMaint}", fontFaceRegular, fontSizeSmall, Brushes.Black);
-        var textDates2 = CreateText($"Sıradaki: {nextMaint}", fontFaceBold, fontSizeSmall, Brushes.Black);
+        var textDates1 = CreateText($"{SpecLocalization.Text("Label_LastMaint", "Son Bakım")}: {lastMaint}", fontFaceRegular, fontSizeSmall, Brushes.Black);
+        var textDates2 = CreateText($"{SpecLocalization.Text("Label_NextMaint", "Sıradaki")}: {nextMaint}", fontFaceBold, fontSizeSmall, Brushes.Black);
         
-        var textOwner = string.IsNullOrEmpty(device.OwnerName) ? null :
-                        CreateText($"Sahibi: {device.OwnerName}", fontFaceBold, fontSizeSmall, Brushes.DarkBlue);
+        bool hideOwner = HideOwnerName;
+        var textOwner = hideOwner || string.IsNullOrEmpty(device.OwnerName) ? null :
+                        CreateText($"{SpecLocalization.Text("Label_Owner", "Sahibi")}: {device.OwnerName}", fontFaceBold, fontSizeSmall, Brushes.DarkBlue);
 
         string noteDisplay = maintenanceNote ?? string.Empty;
         var textNote = string.IsNullOrWhiteSpace(noteDisplay) ? null :
-                       CreateText($"Not: {noteDisplay}", fontFaceRegular, fontSizeSmall, Brushes.DimGray);
+                       CreateText($"{SpecLocalization.Text("Label_Note", "Not")}: {noteDisplay}", fontFaceRegular, fontSizeSmall, Brushes.DimGray);
         if (textNote != null)
         {
             textNote.MaxTextWidth = maxTextWidth;
@@ -147,7 +161,17 @@ public class LabelManager
             double qrX = renderWidth - padding - qrSize;
             double qrY = (renderHeight - qrSize) / 2;
 
-            string qrContent = $"ID: {device.Id}\nAd: {device.DeviceName}\nSahibi: {device.OwnerName}\nMarka: {device.Brand}\nModel: {device.Model}\nNot: {maintenanceNote}";
+            var qrLines = new System.Collections.Generic.List<string>
+            {
+                $"ID: {device.Id}",
+                $"{SpecLocalization.Text("Label_Name", "Ad")}: {device.DeviceName}",
+                $"{SpecLocalization.Text("Label_Owner", "Sahibi")}: {device.OwnerName}",
+                $"{SpecLocalization.Text("Label_Brand", "Marka")}: {device.Brand}",
+                $"Model: {device.Model}",
+                $"{SpecLocalization.Text("Label_Note", "Not")}: {maintenanceNote}"
+            };
+            if (hideOwner) qrLines.RemoveAt(2); // the owner line
+            string qrContent = string.Join("\n", qrLines);
 
             QRCodeGenerator qrGenerator = new QRCodeGenerator();
             QRCodeData qrCodeData = qrGenerator.CreateQrCode(qrContent, QRCodeGenerator.ECCLevel.Q);
@@ -261,11 +285,11 @@ public class LabelManager
             if (!string.IsNullOrEmpty(ram)) parts.Add(ram);
             if (!string.IsNullOrEmpty(disk)) parts.Add(disk);
 
-            return parts.Count > 0 ? string.Join(" / ", parts) : "Detay Yok";
+            return parts.Count > 0 ? string.Join(" / ", parts) : SpecLocalization.Text("Label_NoSpecs", "Detay Yok");
         }
         catch
         {
-            return "Veri Hatası";
+            return SpecLocalization.Text("Label_SpecsError", "Veri Hatası");
         }
     }
 

@@ -15,7 +15,7 @@
                 <ResourceDictionary Source="pack://application:,,,/Fusilone;component/Themes/Fusilone.Dark.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Fusilone logo mark: resmi FGB logosu (assets/logo.png), tüm kullanım noktaları bu stili paylaşır -->
+            <!-- Fusilone logo mark: altıgen Gearbase işareti (assets/logo.png), tüm kullanım noktaları bu stili paylaşır -->
             <Style x:Key="FslLogoMark" TargetType="Control">
                 <Setter Property="IsTabStop" Value="False"/>
                 <Setter Property="Focusable" Value="False"/>

@@ -23,6 +23,8 @@
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisConverter"/>
+        <converters:MoneyConverter x:Key="MoneyConverter"/>
+        <converters:PartLabelConverter x:Key="PartLabelConverter"/>
     </Window.Resources>
 
     <Grid>
@@ -314,7 +316,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{DynamicResource History_Col_Date}" Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy\}}" FontWeight="Bold"/>
                             <DataGridTextColumn Header="{DynamicResource History_Col_Action}" Binding="{Binding Description}" Width="*"/>
-                            <DataGridTextColumn Header="{DynamicResource History_Col_Cost}" Binding="{Binding Cost, StringFormat=\{0:C\}}"/>
+                            <DataGridTextColumn Header="{DynamicResource History_Col_Cost}" Binding="{Binding Cost, Converter={StaticResource MoneyConverter}}"/>
                             <DataGridTextColumn Header="{DynamicResource History_Col_Notes}" Binding="{Binding Notes}" Width="200"/>
                         </DataGrid.Columns>
                     </DataGrid>
@@ -364,7 +366,7 @@
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Name}" Binding="{Binding PartName}" Width="*" FontWeight="Bold"/>
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Number}" Binding="{Binding PartNumber}" Width="180"/>
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Qty}" Binding="{Binding Quantity}" Width="80"/>
-                                    <DataGridTextColumn Header="{DynamicResource Parts_Col_Status}" Binding="{Binding Status}" Width="120"/>
+                                    <DataGridTextColumn Header="{DynamicResource Parts_Col_Status}" Binding="{Binding Status, Converter={StaticResource PartLabelConverter}}" Width="120"/>
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Notes}" Binding="{Binding Notes}" Width="200"/>
                                 </DataGrid.Columns>
                             </DataGrid>
@@ -408,10 +410,10 @@
                             <DataGrid x:Name="PartMovementsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" BorderThickness="0">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Date}" Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy\}}" Width="120" FontWeight="Bold"/>
-                                    <DataGridTextColumn Header="{DynamicResource Parts_Col_Action}" Binding="{Binding Action}" Width="120"/>
+                                    <DataGridTextColumn Header="{DynamicResource Parts_Col_Action}" Binding="{Binding Action, Converter={StaticResource PartLabelConverter}}" Width="120"/>
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Name}" Binding="{Binding PartName}" Width="*"/>
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Qty}" Binding="{Binding Quantity}" Width="80"/>
-                                    <DataGridTextColumn Header="{DynamicResource Parts_Col_Cost}" Binding="{Binding Cost, StringFormat=\{0:C\}}" Width="120"/>
+                                    <DataGridTextColumn Header="{DynamicResource Parts_Col_Cost}" Binding="{Binding Cost, Converter={StaticResource MoneyConverter}}" Width="120"/>
                                     <DataGridTextColumn Header="{DynamicResource Parts_Col_Notes}" Binding="{Binding Notes}" Width="200"/>
                                 </DataGrid.Columns>
                             </DataGrid>

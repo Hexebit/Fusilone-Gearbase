@@ -98,6 +98,25 @@ public static class SpecLocalization
         return StatusTrToEn.TryGetValue(status, out var en) ? en : status;
     }
 
+    // Durumlar kodla ("New"), hareketler ise kaydedildiği günün diliyle ("Değiştirildi") tutuluyor;
+    // ikisi de aynı dil anahtarına bağlanıyor.
+    private static readonly Dictionary<string, string> PartLabelKeys = new(StringComparer.OrdinalIgnoreCase)
+    {
+        { "New", "Parts_Status_New" }, { "Yeni", "Parts_Status_New" },
+        { "Used", "Parts_Status_Used" }, { "Kullanılmış", "Parts_Status_Used" },
+        { "Faulty", "Parts_Status_Faulty" }, { "Arızalı", "Parts_Status_Faulty" },
+        { "Added", "Parts_Action_Added" }, { "Eklendi", "Parts_Action_Added" },
+        { "Removed", "Parts_Action_Removed" }, { "Çıkarıldı", "Parts_Action_Removed" },
+        { "Replaced", "Parts_Action_Replaced" }, { "Değiştirildi", "Parts_Action_Replaced" }
+    };
+
+    public static string GetPartDisplayLabel(string value) =>
+        PartLabelKeys.TryGetValue(value, out var key) ? Text(key, value) : value;
+
+    /// <summary>Dil dosyasındaki metni, bulunamazsa verilen metni döndürür.</summary>
+    public static string Text(string key, string fallback) =>
+        Application.Current?.TryFindResource(key) as string ?? fallback;
+
     private static bool IsEnglish()
     {
         var app = Application.Current;

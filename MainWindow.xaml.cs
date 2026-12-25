@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         public string Phone { get; set; } = "";
         public int TotalDevices { get; set; }
         public decimal TotalCost { get; set; }
-        public string TotalCostDisplay => TotalCost.ToString("C0");
+        public string TotalCostDisplay => Money.FormatWhole(TotalCost);
     }
 
     private string _currentViewKey = "View_Dashboard";
@@ -54,6 +54,7 @@ public partial class MainWindow : Window
             // Sync ToggleButton with current theme
             var paletteHelper = new PaletteHelper();
             ThemeToggle.IsChecked = paletteHelper.GetTheme().GetBaseTheme() == BaseTheme.Dark;
+            HideOwnerToggle.IsChecked = LabelManager.HideOwnerName;
             SetViewTitle("View_Dashboard");
         }
         catch (Exception ex)
@@ -307,6 +308,21 @@ public partial class MainWindow : Window
         }
     }
 
+    private void ToggleHideOwner_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            LabelManager.HideOwnerName = HideOwnerToggle.IsChecked == true;
+        }
+        catch (Exception ex)
+        {
+            // Show the stored value again, so the switch never claims more privacy than labels get.
+            HideOwnerToggle.IsChecked = LabelManager.HideOwnerName;
+            Log.Error(ex, "Etiket ayarı kaydedilemedi");
+            MessageBox.Show($"Ayar kaydedilemedi: {ex.Message}", "Hata");
+        }
+    }
+
     private void HideAllTransitions()
     {
         DeviceListTransitioner.Visibility = Visibility.Collapsed;
@@ -460,7 +476,7 @@ public partial class MainWindow : Window
         }
 
         if (StatTotalValue != null)
-            StatTotalValue.Text = _allDevices.Sum(d => d.Cost).ToString("C0");
+            StatTotalValue.Text = Money.FormatWhole(_allDevices.Sum(d => d.Cost));
     }
 
     // Fusilone teal skalasında seri renkleri; alfabetik tür sırasına göre atanır.
@@ -692,8 +708,7 @@ public partial class MainWindow : Window
 
         if (TypeComboBox.SelectedItem is not ComboBoxItem selectedItem) return;
 
-        string typeContent = selectedItem.Content.ToString() ?? "";
-        string typeCode = typeContent.Split(' ')[0]; // PC, LP, etc.
+        string typeCode = selectedItem.Tag?.ToString() ?? ""; // PC, LP, etc.
 
         if (DeviceSpecFields.ByType.TryGetValue(typeCode, out var fields))
         {
@@ -733,8 +748,7 @@ public partial class MainWindow : Window
     {
         if (TypeComboBox.SelectedItem is not ComboBoxItem selectedTypeItem) return null;
 
-        string typeFull = selectedTypeItem.Content.ToString() ?? "";
-        string typeCode = typeFull.Split(' ')[0]; 
+        string typeCode = selectedTypeItem.Tag?.ToString() ?? "";
         string brand = BrandTextBox.Text;
         string model = ModelTextBox.Text;
         string serialNumber = SerialNumberTextBox.Text;
